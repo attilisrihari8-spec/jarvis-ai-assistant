@@ -175,3 +175,209 @@ footer {
     filter: brightness(1.5);
   }
 }
+
+/* =================================
+   JIMMY AI — ADVANCED HUD UPGRADE
+   ================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px 14px;
+  background:
+    radial-gradient(ellipse at 50% 35%, #092d50 0%, #050b18 48%, #02040a 100%);
+  color: #eafaff;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.assistant {
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  padding: 22px 18px;
+  border: 1px solid rgba(35, 205, 255, .35);
+  border-radius: 24px;
+  background: rgba(4, 15, 31, .88);
+  box-shadow:
+    0 0 25px rgba(0, 160, 255, .16),
+    inset 0 0 25px rgba(0, 130, 255, .07);
+  backdrop-filter: blur(15px);
+}
+
+header {
+  padding: 15px 0 22px;
+  border-bottom: 1px solid rgba(60, 200, 255, .2);
+}
+
+header h2 {
+  color: #64e5ff;
+  font-size: 27px;
+  letter-spacing: 7px;
+  text-shadow: 0 0 15px #00cfff;
+}
+
+header p {
+  color: #83a9c9;
+  letter-spacing: 3px;
+  font-size: 10px;
+}
+
+.core-section {
+  position: relative;
+  padding: 35px 0 20px;
+}
+
+.core {
+  animation: coreFloat 4s ease-in-out infinite;
+  box-shadow:
+    0 0 20px #00cfff,
+    0 0 55px rgba(0, 160, 255, .55),
+    inset 0 0 25px #008cff;
+}
+
+.core::before {
+  border: 2px dashed #4deaff;
+  box-shadow: 0 0 15px #00cfff;
+}
+
+.core::after {
+  border-color: #987bff;
+}
+
+.core-inner {
+  background: radial-gradient(circle, #35eaff, #07518a 48%, #020b20 78%);
+}
+
+#status {
+  text-shadow: 0 0 12px #00cfff;
+  animation: statusGlow 2s ease-in-out infinite alternate;
+}
+
+.conversation {
+  max-height: 330px;
+  overflow-y: auto;
+  border: 1px solid rgba(0, 204, 255, .45);
+  border-radius: 16px;
+  background: rgba(3, 18, 37, .9);
+  box-shadow: 0 0 22px rgba(0, 145, 255, .18);
+  scrollbar-width: thin;
+  scrollbar-color: #16cfff #061326;
+}
+
+#messages p {
+  padding: 10px 12px;
+  border-left: 2px solid #24dfff;
+  border-radius: 8px;
+  background: rgba(0, 150, 255, .09);
+  color: #e2f8ff;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+button {
+  transition: .25s ease;
+  letter-spacing: .5px;
+}
+
+button:active {
+  transform: scale(.96);
+  box-shadow: 0 0 25px #00cfff;
+}
+
+#micBtn {
+  min-height: 52px;
+  background: linear-gradient(100deg, #07518a, #087fb9, #073c72);
+  border: 1px solid #53eaff;
+  box-shadow: 0 0 20px rgba(0, 200, 255, .3);
+}
+
+#micBtn:hover {
+  box-shadow: 0 0 30px #00cfff;
+}
+
+.input-area {
+  width: 100%;
+}
+
+input {
+  min-height: 48px;
+  border: 1px solid #32cfff;
+  background: rgba(0, 15, 35, .95);
+}
+
+input:focus {
+  border-color: #9a8bff;
+  box-shadow: 0 0 15px #008cff;
+}
+
+footer {
+  padding-top: 25px;
+  text-align: center;
+  color: #628eae;
+}
+
+/* HUD decorative effects */
+
+@keyframes coreFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes statusGlow {
+  from {
+    opacity: .7;
+    text-shadow: 0 0 5px #00cfff;
+  }
+  to {
+    opacity: 1;
+    text-shadow: 0 0 18px #00cfff;
+  }
+}
+
+/* Mobile optimization */
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px 9px;
+  }
+
+  .assistant {
+    padding: 18px 13px;
+    border-radius: 19px;
+  }
+
+  header h2 {
+    font-size: 23px;
+  }
+
+  .core-section {
+    padding-top: 25px;
+  }
+
+  .conversation {
+    max-height: 300px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
