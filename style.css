@@ -1,0 +1,177 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #050b16;
+  color: #e8f7ff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.assistant {
+  max-width: 600px;
+  margin: auto;
+  padding: 25px 18px;
+  text-align: center;
+}
+
+header h2 {
+  color: #41d9ff;
+  letter-spacing: 8px;
+  font-size: 30px;
+  text-shadow: 0 0 18px #00bfff;
+}
+
+header p {
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 8px;
+  color: #8cb9d0;
+}
+
+.core-section {
+  margin: 65px auto 35px;
+}
+
+.core {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  border: 2px solid #16cfff;
+  box-shadow:
+    0 0 20px #00bfff,
+    0 0 55px #006aff,
+    inset 0 0 35px #008cff;
+  animation: pulse 3s infinite ease-in-out;
+  position: relative;
+}
+
+.core::before {
+  content: "";
+  position: absolute;
+  inset: -15px;
+  border: 2px dashed #20cfff;
+  border-radius: 50%;
+  animation: rotate 12s linear infinite;
+}
+
+.core::after {
+  content: "";
+  position: absolute;
+  inset: -30px;
+  border: 1px solid #087bb9;
+  border-radius: 50%;
+  animation: rotate 18s linear infinite reverse;
+}
+
+.core-inner {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0b5c91, #041225);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 30px #00cfff;
+}
+
+.core-inner span {
+  font-size: 75px;
+  font-weight: bold;
+  color: #75eaff;
+  text-shadow: 0 0 25px #00cfff;
+}
+
+#status {
+  margin-top: 55px;
+  color: #36dfff;
+  letter-spacing: 4px;
+  font-size: 15px;
+}
+
+.core-section p {
+  color: #7898ae;
+  margin-top: 10px;
+}
+
+.conversation {
+  margin-top: 45px;
+  padding: 18px;
+  min-height: 90px;
+  border: 1px solid #11658e;
+  background: #091729;
+  border-radius: 12px;
+  text-align: left;
+  box-shadow: 0 0 15px #003b62;
+  overflow-wrap: anywhere;
+}
+
+#messages p {
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+.controls {
+  margin-top: 30px;
+}
+
+button {
+  border: 1px solid #19cfff;
+  background: #073454;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 15px #007cb5;
+}
+
+#micBtn {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 25px;
+  border: 1px solid #138cb8;
+  background: #0a1929;
+  color: white;
+  outline: none;
+}
+
+footer {
+  margin-top: 50px;
+  color: #55788e;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.06);
+    filter: brightness(1.5);
+  }
+}
